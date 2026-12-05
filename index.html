@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#191918">
-<meta name="description" content="WEB/WORKS Studio builds mobile-first business websites, landing pages and redesigns. Explore concepts for restaurants, clinics and property businesses.">
+<meta name="description" content="MONARK ENTERPRISE builds mobile-first business websites, landing pages and redesigns. Explore concepts for restaurants, clinics and property businesses.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="WEB/WORKS Studio">
-<meta property="og:title" content="WEB/WORKS Studio | Web Design for Businesses">
+<meta property="og:site_name" content="MONARK ENTERPRISE">
+<meta property="og:title" content="MONARK ENTERPRISE | Web Design for Businesses">
 <meta property="og:description" content="Independent web design studio for business websites, landing pages and redesigns.">
-<title>WEB/WORKS Studio | Web Design for Businesses</title>
+<title>MONARK ENTERPRISE | Web Design for Businesses</title>
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root {
@@ -206,13 +206,16 @@ body:has(:is(input, select, textarea):focus) .whatsapp-float { visibility: hidde
 body:has(.gallery[open]) { overflow: hidden; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; }
+.brand .brand-name { color: var(--ink); display: flex; flex-direction: column; line-height: 1.15; letter-spacing: .16em; }
+.brand-name small { color: var(--gold); font-size: .61rem; letter-spacing: .28em; margin-top: .25rem; }
 </style>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
 <div class="wrap nav">
-<a class="brand" href="#top" aria-label="WEB/WORKS Studio home">WEB<span>/</span>WORKS</a>
+<a class="brand" href="#top" aria-label="MONARK ENTERPRISE home"><span class="brand-name">MONARK <small>ENTERPRISE</small></span></a>
 <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
 <a href="#work">Selected concepts</a><a href="#services">Services</a><a href="#process">How it works</a><a href="#contact">Contact</a>
@@ -223,7 +226,7 @@ body:has(.gallery[open]) { overflow: hidden; }
 <main id="main" tabindex="-1">
 <div class="wrap hero">
 <div>
-<div class="eyebrow">Independent web design studio</div>
+<div class="eyebrow">Independent digital studio · Lead by design.</div>
 <h1>Your business deserves a <em>website that works.</em></h1>
 <p class="hero-copy">Thoughtful websites that help people understand your business and get in touch.</p>
 <div class="actions"><a class="btn" href="#contact">Start a project</a><a class="hero-link" href="#work">View concepts</a></div>
@@ -325,7 +328,7 @@ body:has(.gallery[open]) { overflow: hidden; }
 </section>
 <section>
 <div class="wrap split">
-<div><div class="eyebrow">The WebWorks approach</div><h2>Small studio attention. A professional finish.</h2><p>No unnecessary complexity. Just a considered website shaped around your goals, your customers and your brand.</p></div>
+<div><div class="eyebrow">The Monark Enterprise approach</div><h2>Small studio attention. A professional finish.</h2><p>No unnecessary complexity. Just a considered website shaped around your goals, your customers and your brand.</p></div>
 <div class="principles">
 <div class="principle"><span>Designed for real people</span><span>✓</span></div>
 <div class="principle"><span>Works beautifully on phones</span><span>✓</span></div>
@@ -351,7 +354,7 @@ body:has(.gallery[open]) { overflow: hidden; }
 <div class="eyebrow">Have a project in mind?</div>
 <h2>Let's make your next move online.</h2>
 <p class="contact-copy">Tell us a little about your business and what you have in mind. We'll get back to you to discuss the next step.</p>
-<div class="direct">Prefer WhatsApp? <a href="https://wa.me/9613409717" target="_blank" rel="noopener">Message WebWorks directly</a></div>
+<div class="direct">Prefer WhatsApp? <a href="https://wa.me/9613409717" target="_blank" rel="noopener">Message Monark Enterprise directly</a></div>
 </div>
 <form class="contact-card" id="quoteForm" aria-describedby="form-note">
 <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required placeholder="Name"></div>
@@ -366,7 +369,7 @@ body:has(.gallery[open]) { overflow: hidden; }
 </div>
 </section>
 </main>
-<footer><div class="wrap footer-inner"><div class="footer-brand">WEB/WORKS</div><div>Thoughtful websites for businesses everywhere.</div><div>© <span id="year"></span> WEB/WORKS</div></div></footer>
+<footer><div class="wrap footer-inner"><div class="footer-brand">MONARK ENTERPRISE</div><div>Lead by design. · Websites for businesses everywhere.</div><div>© <span id="year"></span> MONARK ENTERPRISE</div></div></footer>
 
 <!-- Floating WhatsApp button -->
 <a class="whatsapp-float"
@@ -414,7 +417,7 @@ document.getElementById('quoteForm').addEventListener('submit', (event) => {
 
   const data = new FormData(event.currentTarget);
   const message = [
-    'Hello WebWorks, I would like to discuss a website project.',
+    'Hello Monark Enterprise, I would like to discuss a website project.',
     'Name: ' + data.get('name'),
     'Business: ' + (data.get('business') || 'Not provided'),
     'Email: ' + (data.get('email') || 'Not provided'),
