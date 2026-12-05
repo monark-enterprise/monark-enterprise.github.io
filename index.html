@@ -102,7 +102,7 @@ main > section:is(.work, .process, .terms) { background: var(--surface); }
 .property-preview { --photo-base: #3b3833; --photo-focus: 55% 55%; --preview-accent: #ede0c9; }
 .concept-preview img, .concept-preview::after { position: absolute; inset: 0; width: 100%; height: 100%; }
 .concept-preview img { z-index: -2; object-fit: cover; object-position: var(--photo-focus); transition: transform .55s ease; }
-.concept-preview::after { content: ""; z-index: -1; background: linear-gradient(180deg, #15130e14 4%, #15130eaa 47%, #15130e 100%); }
+.concept-preview::after { content: ""; z-index: -1; background: linear-gradient(180deg, #15130e00 20%, #15130e55 52%, #15130ee6 100%); }
 .preview-brand { color: var(--preview-accent); font-size: .8125rem; font-weight: 700; letter-spacing: .16em; }
 .preview-title { font: 400 clamp(1.85rem, 3vw, 2.8rem)/1.06 var(--serif); letter-spacing: -.035em; margin-block: .6rem .7rem; text-wrap: balance; overflow-wrap: break-word; }
 .preview-topic { font-size: .8125rem; letter-spacing: .06em; }
@@ -186,6 +186,26 @@ body:has(:is(input, select, textarea):focus) .whatsapp-float { visibility: hidde
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.hero-feature img { filter: brightness(1.12); }
+.concept-preview img { filter: brightness(1.08); }
+.concept { position: relative; }
+.gallery-open { display: none; margin-top: 1rem; background: transparent; border: 0; border-bottom: 1px solid currentColor; padding: .5rem 0; color: var(--gold); font: 600 1rem var(--sans); cursor: pointer; }
+.js .gallery-open { display: inline-block; }
+.gallery-open::after { content: ""; position: absolute; inset: 0; }
+.concept:focus-within { outline: 2px solid var(--gold); outline-offset: 4px; }
+.gallery { width: min(60rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: clamp(1rem, 3vw, 2rem); color: #f2eee7; background: #191918; border: 1px solid #777167; }
+.gallery::backdrop { background: #000c; }
+.gallery header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding-bottom: 1rem; }
+.gallery h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); }
+.gallery button { min-height: 44px; padding: .6rem 1rem; border: 1px solid #777167; background: #282826; color: #f2eee7; font: inherit; cursor: pointer; }
+.gallery figure { margin: 1rem 0; }
+.gallery img { display: block; width: 100%; height: min(55dvh, 34rem); object-fit: contain; background: #242422; touch-action: pan-y; }
+.gallery figcaption { padding-top: .75rem; }
+.gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+body:has(.gallery[open]) { overflow: hidden; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 <body id="top">
@@ -237,7 +257,8 @@ body:has(:is(input, select, textarea):focus) .whatsapp-float { visibility: hidde
         <div class="concept-info">
           <h3 id="hospitality-title">Hospitality &amp; Restaurants</h3>
           <p>A warm introduction to the dining room, with menus, opening hours and reservations easy to find.</p>
-        </div>
+        <button class="gallery-open" type="button" data-gallery="hospitality" aria-haspopup="dialog">View concept<span class="sr-only"> — Hospitality &amp; Restaurants</span></button>
+    </div>
       </article>
 
       <article class="concept" aria-labelledby="clinic-title">
@@ -254,7 +275,8 @@ body:has(:is(input, select, textarea):focus) .whatsapp-float { visibility: hidde
         <div class="concept-info">
           <h3 id="clinic-title">Clinics &amp; Professional Services</h3>
           <p>A calm, clear layout for introducing practitioners, explaining treatments and guiding visitors to an appointment enquiry.</p>
-        </div>
+        <button class="gallery-open" type="button" data-gallery="clinic" aria-haspopup="dialog">View concept<span class="sr-only"> — Clinics &amp; Professional Services</span></button>
+    </div>
       </article>
 
       <article class="concept" aria-labelledby="property-title">
@@ -271,7 +293,8 @@ body:has(:is(input, select, textarea):focus) .whatsapp-float { visibility: hidde
         <div class="concept-info">
           <h3 id="property-title">Construction &amp; Property</h3>
           <p>Project photography leads the way, with room for build details, development information and project enquiries.</p>
-        </div>
+        <button class="gallery-open" type="button" data-gallery="property" aria-haspopup="dialog">View concept<span class="sr-only"> — Construction &amp; Property</span></button>
+    </div>
       </article>
     </div>
   </div>
@@ -404,5 +427,75 @@ document.getElementById('quoteForm').addEventListener('submit', (event) => {
   window.open(whatsapp.href, '_blank', 'noopener,noreferrer');
 });
 </script>
+
+<dialog class="gallery" id="conceptGallery" aria-labelledby="galleryTitle">
+  <header><div><p class="eyebrow">Illustrative concept · Photo gallery</p><h2 id="galleryTitle"></h2></div><button type="button" id="galleryClose" autofocus>Close</button></header>
+  <figure><img id="galleryImage" alt=""><figcaption id="galleryCaption"></figcaption></figure>
+  <div class="gallery-controls"><button type="button" id="galleryPrevious" aria-label="Previous photo">Previous</button><span id="galleryCount" role="status" aria-live="polite"></span><button type="button" id="galleryNext" aria-label="Next photo">Next</button></div>
+</dialog>
+<script>
+const galleries = {
+  hospitality: { title: 'Oliva', photos: [
+    ['assets/oliva-960.webp', 'Dining at Oliva', 'A plated dish and wine glasses on a restaurant table'],
+    ['assets/restaurant-interior.webp', 'The dining room', 'Warm restaurant interior with tables and ambient lighting'],
+    ['assets/restaurant-menu.webp', 'Menu inspiration', 'Freshly prepared food presented in a bowl']
+  ] },
+  clinic: { title: 'Atelier Health', photos: [
+    ['assets/atelier-960.webp', 'A welcoming practice', 'Bright dental treatment room'],
+    ['assets/clinic-reception.webp', 'Inside the clinic', 'Modern clinic interior and dental equipment'],
+    ['assets/clinic-care.webp', 'Care in detail', 'Dental care setting']
+  ] },
+  property: { title: 'Form / Found', photos: [
+    ['assets/form-found-960.webp', 'Considered spaces', 'Contemporary property interior'],
+    ['assets/property-interior.webp', 'Interior details', 'Light-filled contemporary home interior'],
+    ['assets/property-exterior.webp', 'Architecture outside', 'Modern residential architecture']
+  ] }
+};
+const gallery = document.getElementById('conceptGallery');
+const galleryImage = document.getElementById('galleryImage');
+let activeGallery;
+let photoIndex = 0;
+let galleryTrigger;
+function showPhoto(index) {
+  photoIndex = (index + activeGallery.photos.length) % activeGallery.photos.length;
+  const [src, caption, alt] = activeGallery.photos[photoIndex];
+  galleryImage.src = src;
+  galleryImage.alt = alt;
+  document.getElementById('galleryCaption').textContent = caption;
+  document.getElementById('galleryCount').textContent = (photoIndex + 1) + ' / ' + activeGallery.photos.length;
+}
+document.querySelectorAll('[data-gallery]').forEach(button => {
+  button.addEventListener('click', () => {
+    galleryTrigger = button;
+    activeGallery = galleries[button.dataset.gallery];
+    document.getElementById('galleryTitle').textContent = activeGallery.title;
+    showPhoto(0);
+    gallery.showModal();
+  });
+});
+document.getElementById('galleryClose').addEventListener('click', () => gallery.close());
+gallery.addEventListener('close', () => galleryTrigger?.focus({preventScroll: true}));
+document.getElementById('galleryPrevious').addEventListener('click', () => showPhoto(photoIndex - 1));
+document.getElementById('galleryNext').addEventListener('click', () => showPhoto(photoIndex + 1));
+gallery.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault();
+    showPhoto(photoIndex + (event.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+let touchStart;
+galleryImage.addEventListener('touchstart', event => {
+  touchStart = event.touches.length === 1 ? {x: event.touches[0].clientX, y: event.touches[0].clientY} : null;
+}, {passive: true});
+galleryImage.addEventListener('touchend', event => {
+  if (!touchStart) return;
+  const dx = event.changedTouches[0].clientX - touchStart.x;
+  const dy = event.changedTouches[0].clientY - touchStart.y;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) showPhoto(photoIndex + (dx < 0 ? 1 : -1));
+  touchStart = null;
+}, {passive: true});
+galleryImage.addEventListener('touchcancel', () => { touchStart = null; });
+</script>
+
 </body>
 </html>
