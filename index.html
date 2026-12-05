@@ -43,8 +43,6 @@ em { color: var(--gold); }
 
 header { border-bottom: 1px solid var(--line); }
 .nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.25rem; min-height: 5rem; padding-block: .75rem; }
-.brand { font-size: 1.125rem; letter-spacing: .17em; font-weight: 750; }
-.brand span { color: var(--gold); }
 .navlinks { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); color: var(--muted); font-size: .9375rem; }
 .navlinks a:hover, .direct a:hover { color: var(--ink); }
 .menu, .nav-cta, .btn {
@@ -206,16 +204,15 @@ body:has(:is(input, select, textarea):focus) .whatsapp-float { visibility: hidde
 body:has(.gallery[open]) { overflow: hidden; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.brand { display: inline-flex; align-items: center; gap: .65rem; }
-.brand .brand-name { color: var(--ink); display: flex; flex-direction: column; line-height: 1.15; letter-spacing: .16em; }
-.brand-name small { color: var(--gold); font-size: .61rem; letter-spacing: .28em; margin-top: .25rem; }
+.brand { display: inline-flex; align-items: center; flex: 0 0 auto; min-height: 2.875rem; }
+.brand img { display: block; width: clamp(10rem, 24vw, 13.25rem); height: auto; }
 </style>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
 <div class="wrap nav">
-<a class="brand" href="#top" aria-label="MONARK ENTERPRISE home"><span class="brand-name">MONARK <small>ENTERPRISE</small></span></a>
+<a class="brand" href="#top" aria-label="MONARK ENTERPRISE home"><img src="assets/monark-header.webp" width="522" height="110" alt="MONARK ENTERPRISE"></a>
 <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
 <a href="#work">Selected concepts</a><a href="#services">Services</a><a href="#process">How it works</a><a href="#contact">Contact</a>
